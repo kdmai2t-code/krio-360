@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lumen — Glassmorphism Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 배경 그라데이션 블롭 -->
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- 네비게이션 -->
+<nav class="glass nav">
+  <a href="#home" class="nav-logo">
+    <img src="334.png" alt="kRio" class="logo-img" />
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">홈</a></li>
+    <li><a href="#features">Solution</a></li>
+    <li><a href="#playground">놀이터</a></li>
+    <li><a href="#contact">문의</a></li>
+    <span class="nav-indicator" id="navIndicator"></span>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle glass-btn" id="themeToggle" aria-label="테마 변경">
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="glass-btn primary" id="ctaBtn">
+      시작하기
+      <img src="555.png" alt="" class="btn-icon" />
+    </button>
+  </div>
+</nav>
+
+<!-- 히어로 섹션 -->
+<section class="hero hero-centered" id="home">
+  <div class="hero-top reveal">
+    <img src="krio.png" alt="kRio" class="hero-brand" />
+    <p class="hero-sub">
+      제품을 <span class="gradient-text">360°</span> 직접 돌려보세요
+    </p>
+  </div>
+
+  <!-- 360° 제품 뷰어 (중앙 대형) -->
+  <div class="viewer-wrap reveal">
+    <div class="viewer-360" id="viewer360" role="img" aria-label="제품 360도 뷰어">
+      <div class="viewer-aura" aria-hidden="true"></div>
+
+      <div class="viewer-stage" id="viewerStage">
+        <img src="main1.png" alt="" class="frame active" data-frame="0" draggable="false" />
+        <img src="main2.png" alt="" class="frame" data-frame="1" draggable="false" />
+        <img src="main3.png" alt="" class="frame" data-frame="2" draggable="false" />
+        <img src="main4.png" alt="" class="frame" data-frame="3" draggable="false" />
+      </div>
+
+      <div class="viewer-shadow" aria-hidden="true"></div>
+
+      <div class="viewer-hint" id="viewerHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/>
+        </svg>
+        <span>드래그해서 회전</span>
+      </div>
+
+      <div class="viewer-dots" id="viewerDots">
+        <button class="vdot active" data-frame="0" aria-label="정면"></button>
+        <button class="vdot" data-frame="1" aria-label="우측"></button>
+        <button class="vdot" data-frame="2" aria-label="후면"></button>
+        <button class="vdot" data-frame="3" aria-label="좌측"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span></span>
+    스크롤하여 더보기
+  </div>
+</section>
+
+<!-- 기능 카드 -->
+<section class="features" id="features">
+  <div class="mode-banner reveal">
+    <img src="solution.png" alt="Solution" class="section-image" />
+  </div>
+
+  <div class="concept-cards reveal" id="conceptCards">
+    <div class="concept-card" data-idx="0">
+      <img src="11.png" alt="IMMERSION" />
+    </div>
+    <div class="concept-card" data-idx="1">
+      <img src="22.png" alt="EXPLORATION" />
+    </div>
+    <div class="concept-card" data-idx="2">
+      <img src="33.png" alt="DISCOVERY" />
+    </div>
+  </div>
+  <div class="concept-dots" id="conceptDots">
+    <button class="dot" data-idx="0" aria-label="첫번째"></button>
+    <button class="dot" data-idx="1" aria-label="두번째"></button>
+    <button class="dot" data-idx="2" aria-label="세번째"></button>
+  </div>
+
+  <div class="mode-banner reveal">
+    <img src="mode.png" alt="Mode" class="section-image" />
+  </div>
+
+  <!-- m1~m4 인터랙티브 그리드 -->
+  <div class="m-grid reveal">
+    <figure class="m-card" data-idx="0"><img src="m1.png" alt="" draggable="false" /></figure>
+    <figure class="m-card" data-idx="1"><img src="m2.png" alt="" draggable="false" /></figure>
+    <figure class="m-card" data-idx="2"><img src="m3.png" alt="" draggable="false" /></figure>
+    <figure class="m-card" data-idx="3"><img src="m4.png" alt="" draggable="false" /></figure>
+  </div>
+
+</section>
+
+<!-- 인터랙티브 놀이터 — 숨겨진 공룡 찾기 -->
+<section class="playground" id="playground">
+  <div class="dino-hunt" aria-hidden="true">
+    <img src="rhino1.png" alt="" class="dino active" draggable="false" />
+    <img src="rhino2.png" alt="" class="dino" draggable="false" />
+    <img src="rhino3.png" alt="" class="dino" draggable="false" />
+  </div>
+</section>
+
+<!-- CTA / Contact -->
+<section class="cta-section" id="contact">
+  <div class="glass cta-card reveal">
+    <div class="cta-glow"></div>
+    <h2>준비 되셨나요?</h2>
+    <p>지금 바로 글라스모피즘의 세계로 들어오세요</p>
+    <form class="cta-form" id="ctaForm">
+      <input type="email" placeholder="이메일을 입력하세요" required class="glass-input" />
+      <button type="submit" class="glass-btn primary magnetic" data-ripple>구독하기</button>
+    </form>
+    <div class="cta-meta">스팸 없음 · 언제든 구독 취소 가능</div>
+  </div>
+</section>
+
+<!-- 토스트 알림 -->
+<div class="toast glass" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">완료되었습니다!</span>
+</div>
+
+<!-- 푸터 -->
+<footer class="footer glass">
+  <div>© 2026 Lumen Design System</div>
+  <div class="footer-links">
+    <a href="#">개인정보</a>
+    <a href="#">이용약관</a>
+    <a href="#">문의하기</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
