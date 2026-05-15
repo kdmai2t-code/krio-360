@@ -1,3 +1,69 @@
+// ---------- Hover-zone state (body.in-playground / .in-viewer 토글) ----------
+(() => {
+  const clearTrails = () => {
+    document.querySelectorAll('img.cursor-trail.fly').forEach(t => t.classList.remove('fly'));
+  };
+  const pg = document.getElementById('playground');
+  if (pg) {
+    pg.addEventListener('pointerenter', () => {
+      document.body.classList.add('in-playground');
+      clearTrails();  // 진입 시 떠 있던 발자국 즉시 제거 (나갈 때 몰아 나오는 것 방지)
+    });
+    pg.addEventListener('pointerleave', () => document.body.classList.remove('in-playground'));
+  }
+  const viewer = document.getElementById('viewer360');
+  if (viewer) {
+    viewer.addEventListener('pointerenter', () => {
+      document.body.classList.add('in-viewer');
+      clearTrails();
+    });
+    viewer.addEventListener('pointerleave', () => document.body.classList.remove('in-viewer'));
+  }
+})();
+
+// ---------- Cursor Trail (555.png 파티클) ----------
+(() => {
+  if (matchMedia('(hover: none)').matches) return;
+  const POOL_SIZE = 6;
+  const THROTTLE  = 340;  // ms — 더 드물게 스폰
+  const MIN_MOVE  = 36;   // px — 최소 이동 거리 있어야 스폰
+  const trails = [];
+  for (let i = 0; i < POOL_SIZE; i++) {
+    const img = document.createElement('img');
+    img.src = '555.png';
+    img.alt = '';
+    img.draggable = false;
+    img.className = 'cursor-trail';
+    document.body.appendChild(img);
+    trails.push(img);
+  }
+  let idx = 0, last = 0, lastX = 0, lastY = 0;
+  window.addEventListener('pointermove', (e) => {
+    if (document.body.classList.contains('in-playground')) return; // playground에선 발자국 안 만듦
+    if (document.body.classList.contains('in-viewer')) return;      // 360° 흰상자 안에서도 안 만듦
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    if (Math.hypot(dx, dy) < MIN_MOVE) return;
+    if (now - last < THROTTLE) return;
+    last = now; lastX = e.clientX; lastY = e.clientY;
+
+    const t = trails[idx];
+    idx = (idx + 1) % POOL_SIZE;
+    // 자연스럽게: 약한 가로 흔들림 + 중력으로 살짝 아래로 떨어짐
+    const driftX = (Math.random() - 0.5) * 22;
+    const driftY = 18 + Math.random() * 14;          // always downward
+    t.style.setProperty('--dx', driftX.toFixed(1) + 'px');
+    t.style.setProperty('--dy', driftY.toFixed(1) + 'px');
+    t.style.setProperty('--r',  (Math.random() * 24 - 12).toFixed(1) + 'deg');
+    t.style.left = e.clientX + 'px';
+    t.style.top  = e.clientY + 'px';
+    t.classList.remove('fly');
+    void t.offsetWidth;
+    t.classList.add('fly');
+  }, { passive: true });
+})();
+
 // ---------- Custom Cursor & Glow ----------
 const glow = document.getElementById('cursorGlow');
 let mx = window.innerWidth / 2, my = window.innerHeight / 2;
